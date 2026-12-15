@@ -1,5 +1,7 @@
 # Spreading Cells Search
 
+**[Live Demo](https://kyle0518.github.io/spreading-cells-search/)** · Compare the three paths and step through each move.
+
 **Remove one live cell. Every survivor spreads to its immediate neighbors. How few moves will clear the line?**
 
 Compare five strategies and a separate reference solver. On `10111101`, exact search needs **10 moves**; a quick sweep takes **12**. The interactive replay shows where their paths diverge.

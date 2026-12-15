@@ -1,6 +1,6 @@
 # Row / Column Game AI
 
-**[Demo instructions](../../README.md#browser-demos)** · Launch this lab from the collection or open its standalone page below.
+**[Live Demo](https://kyle0518.github.io/ai-course-labs/row-column-game-ai/)** · Play against the solver or a friend.
 
 Take every disc in a **nonempty row or column**. Each disc scores one point. Players alternate until the board is clear, and the higher score wins. This project includes a playable browser game and a C++20 solver that finds the best move under perfect play.
 

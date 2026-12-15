@@ -1,6 +1,6 @@
 # Spreading Cells Search
 
-**[Demo instructions](../../README.md#browser-demos)** · Launch this lab from the collection or open its standalone page below.
+**[Live Demo](https://kyle0518.github.io/ai-course-labs/search/)** · Compare and replay three solution strategies.
 
 **Remove one live cell. Every survivor spreads to its immediate neighbors. How few moves will clear the line?**
 

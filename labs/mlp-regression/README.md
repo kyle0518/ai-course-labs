@@ -1,5 +1,7 @@
 # MLP Regression Lab
 
+**[Live Demo](https://kyle0518.github.io/ai-course-labs/mlp-regression/)** · Train and compare two regressors.
+
 Train a one-hidden-layer neural network from scratch. Compare five activation functions or three optimizers on identical synthetic data, with MSE and R² measured separately from training. The browser and CLI share the same dependency-free numerical engine.
 
 ## Start here

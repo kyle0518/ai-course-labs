@@ -1,5 +1,7 @@
 # AI Course Labs
 
+**[Live Demos](https://kyle0518.github.io/ai-course-labs/)** · [Regression](https://kyle0518.github.io/ai-course-labs/mlp-regression/) · [Spreading Cells](https://kyle0518.github.io/ai-course-labs/search/) · [Row / Column](https://kyle0518.github.io/ai-course-labs/row-column-game-ai/)
+
 Three hands-on experiments in neural regression, exact search, and adversarial game solving. Each lab runs independently, with a command-line tool, reproducible tests, and an interactive browser demo.
 
 | Lab | What to try | Tools |

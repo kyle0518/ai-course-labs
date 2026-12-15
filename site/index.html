@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay shortest paths and a search-free sweep on a line of spreading cells.">
+  <title>Spreading Cells • Search lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> SPREADING CELLS</div>
+      <span class="kicker">SEARCH LAB / 01</span>
+    </header>
+    <section class="intro">
+      <h1>Clear the line.</h1>
+      <p>Remove one live cell. Every survivor then spreads one step left and right, all at once. Can you leave the line empty?</p>
+    </section>
+    <section class="lab" aria-label="Solution replay">
+      <form id="form">
+        <label for="line">Starting line</label>
+        <input id="line" value="10111101" maxlength="12" spellcheck="false" inputmode="numeric" aria-describedby="input-note">
+        <button class="primary" type="submit">Compare</button>
+        <button id="random" type="button">Shuffle</button>
+      </form>
+      <p id="input-note">1 = live · 0 = empty · up to 12 cells</p>
+      <p id="error" role="alert"></p>
+      <div class="stage">
+        <div class="status"><b id="solver-name">Breadth-first search</b><span id="progress"></span></div>
+        <div id="cells" role="img"></div>
+        <div id="instruction" role="status" aria-live="polite"></div>
+        <input id="timeline" type="range" min="0" value="0" aria-label="Move number">
+        <div class="controls">
+          <button id="prev" aria-label="Previous move">← Back</button>
+          <button id="play" class="primary">Play</button>
+          <button id="next" aria-label="Next move">Next →</button>
+          <button id="start">Reset</button>
+        </div>
+      </div>
+    </section>
+    <section class="compare" aria-labelledby="comparison">
+      <h2 id="comparison">Three ways to clear it</h2>
+      <p>Pick a row to replay its moves. The first two find shortest paths; a sweep follows a fixed pattern.</p>
+      <div class="table-labels"><span>Method</span><span>Moves</span><span>Expanded</span></div>
+      <div id="methods"></div>
+      <p id="insight"></p>
+      <details><summary>What counts as an expansion?</summary>
+        <p>For breadth-first search and IDA*, it is a position whose next moves were explored, counting revisits in later passes. A sweep does no search, so it has no expansion count here. Try <code>10111101</code> to see a sweep take two extra turns.</p>
+      </details>
+    </section>
+    <footer>Runs locally in your browser. No uploads or tracking.</footer>
+  </main>
+</body>
+</html>

@@ -1,64 +1,57 @@
-# Spreading Cells Search
+# AI Course Labs
 
-**[Live Demo](https://kyle0518.github.io/spreading-cells-search/)** · Compare the three paths and step through each move.
+Three hands-on experiments in neural regression, exact search, and adversarial game solving. Each lab runs independently, with a command-line tool, reproducible tests, and an interactive browser demo.
 
-**Remove one live cell. Every survivor spreads to its immediate neighbors. How few moves will clear the line?**
-
-Compare five strategies and a separate reference solver. On `10111101`, exact search needs **10 moves**; a quick sweep takes **12**. The interactive replay shows where their paths diverge.
-
-## Start here
-
-- **Browser:** Open [site/index.html](site/index.html) from a local checkout. No build, account or data download. Enter up to 12 cells, select **Compare**, then choose a solver and play or scrub its route.
-- **CLI:** Python 3.10+ with the standard library. Run the following commands in the repository root. No installation is required. On Windows, substitute `py -3` for `python3`.
-
-```sh
-python3 -m spreading_cells solve 11011 --method ida --trace
-```
-
-```text
-ida: solved | moves=5 expanded=9 generated=21
-positions: 1 4 2 3 4
-11011
-10111
-01010
-00101
-00010
-00000
-```
-
-Positions start at **1 from the left**. A move must remove a live cell (`1`). Each remaining cell then activates its immediate neighbors **simultaneously**. A cell does not automatically persist; edges do not wrap. For instance, removing position 1 from `101` leaves a survivor at position 3, which activates only position 2.
-
-```sh
-python3 -m spreading_cells replay 101 1 2
-python3 -m spreading_cells solve 10111101 --method bfs --json
-python3 -m spreading_cells solve 10111101 --method sweep
-python3 -m spreading_cells solve 01110 --method anneal --seed 7 --steps 500
-python3 -m spreading_cells bench 10111101 1111111111 --repeat 21
-```
-
-## Choosing a method
-
-| Method | Behavior | Guarantees on completion |
+| Lab | What to try | Tools |
 | --- | --- | --- |
-| `bfs` | Queue integer masks and store one parent per state | Shortest path |
-| `oracle` | Independent breadth-first search using strings and neighbor scattering | Shortest path |
-| `ids` | Iterative depth limits and duplicate-state pruning within each pass | Shortest path |
-| `ida` (default) | IDS with an admissible adjacent-pair lower bound | Shortest path |
-| `sweep` | Traverse the interior, then reverse direction | Legal construction; not necessarily shortest |
-| `anneal` | Seeded proposals, cooling and acceptance based on live-cell count | May stop without clearing the board |
+| [MLP Regression](labs/mlp-regression/README.md) | Train Adam and SGD on identical data, then compare the fits and loss curves. | Node.js CLI, browser |
+| [Spreading Cells Search](labs/spreading-cells-search/README.md) | Compare the shortest clear with a quick sweep, and replay the moves. | Python CLI, browser |
+| [Row / Column Game AI](labs/row-column-game-ai/README.md) | Play against an exact opponent, ask for a hint, or challenge a friend. | C++ CLI, browser |
 
-The CLI accepts 1–24 cells. Exact searches can use substantial time or memory. `--limit` defaults to 200,000 expansions or attempted steps. Exit codes: **0** completed, **1** budget exhausted or annealing stopped, **2** bad input. A budget result does not mean “unsolvable.” Only accepted moves appear in an annealing path.
+## Browser demos
 
-## Check the claims
+From the repository root, use Python 3.10+ and GNU Make:
 
 ```sh
-python3 -m unittest discover -s tests -v
-python3 -m spreading_cells verify --max-width 10
-node tests/web.cjs
+make serve
 ```
 
-The first two commands need only Python. The last uses Node.js 18+ and Python to compare the browser's three paths against the CLI. With GNU Make, `make check` runs the quick suite (widths 1–8). For the optional UI test, install Playwright for Node in a development checkout, install its Chromium browser, then run `node tests/browser.cjs`. Set `CHROMIUM_PATH` to use an existing browser executable.
+Open [the local home page](http://127.0.0.1:8080/) and choose a lab. Direct routes are [MLP Regression](http://127.0.0.1:8080/mlp-regression/), [Spreading Cells](http://127.0.0.1:8080/search/), and [Row / Column](http://127.0.0.1:8080/row-column-game-ai/). The demos require no account, network calls, model downloads or external dataset. Use a current browser with JavaScript enabled. Use `make serve PORT=8081` if port 8080 is already in use.
 
-The full check covered **2,046 boards** of widths 1–10. On ten occupied cells, the mask BFS and reference BFS expanded the same 72 positions. In one 21-run comparison the mask version took **111 µs** versus **658 µs** median. [Algorithm notes and measurements](BENCHMARKS.md) explain what was timed and why the fastest method depends on the board.
+## Run the command-line tools
 
-No open-source license has been granted.
+- **MLP Regression:** Node.js 20+.
+- **Spreading Cells:** Python 3.10+; standard library only.
+- **Row / Column:** GNU Make and a C++20 compiler (for example, GCC or Clang).
+
+Run each set of commands from its lab directory, or start from the root:
+
+```sh
+(cd labs/mlp-regression && node cli.mjs compare --axis optimizer)
+(cd labs/spreading-cells-search && python3 -m spreading_cells solve 11011 --method ida --trace)
+make -C labs/row-column-game-ai
+./labs/row-column-game-ai/build/rowgame solve 110/001/011
+```
+
+Each lab README describes the rules, algorithms, examples and limitations, and links its benchmark notes.
+
+## Verify and build
+
+```sh
+make check            # CLI, gradient, search and solver parity tests
+make site             # builds the allowlisted static artifact into _site/
+```
+
+Run the full browser smoke test separately with Playwright and Chromium:
+
+```sh
+npm install --no-save --no-package-lock playwright@1.62.1
+npx playwright install chromium
+make browser
+```
+
+If using a system browser, pass `CHROMIUM_PATH=/absolute/path/to/chromium make browser`. The test serves the artifact at `/ai-course-labs/` to catch errors that only appear on project Pages sites. GitHub Actions runs checks on pushes and pull requests; an explicit main-branch dispatch can publish the same verified artifact after Pages is configured.
+
+## Scope
+
+These are independent educational implementations and synthetic examples, not an archive of a course, original submissions, datasets or assignment handouts. No open-source license has been granted.

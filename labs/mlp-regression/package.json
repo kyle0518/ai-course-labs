@@ -1,0 +1,7 @@
+{
+  "name": "mlp-regression-lab",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test tests/engine.test.mjs", "bench": "node cli.mjs bench"}
+}

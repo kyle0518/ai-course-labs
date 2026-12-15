@@ -56,3 +56,5 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);f
   h2{font-size:27px}
 }
 @media(max-width:360px){.kicker{display:none}.stage{padding:15px 8px}.controls button{font-size:12px;padding:5px}.status{font-size:11px}}
+
+.collection-nav{margin-bottom:.65rem;font-size:.78rem;opacity:.88}.collection-nav a{color:inherit;text-decoration:underline;text-underline-offset:.19em}.collection-nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

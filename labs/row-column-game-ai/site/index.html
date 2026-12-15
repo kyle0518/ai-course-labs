@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play a perfect-information row and column puzzle against an exact solver, or challenge a friend.">
+  <title>Row / Column • A game of perfect play</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="collection-nav" aria-label="Lab collection"><a href="../">AI Course Labs</a><span aria-hidden="true"> / </span><span>03 · Game AI</span></nav>
+    <header>
+      <div class="brand"><span class="gridmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ROW / COLUMN</div>
+      <button id="rules" aria-controls="guide" aria-expanded="false">How to play</button>
+    </header>
+    <p id="guide" hidden>Pick a nonempty row or column by its label. You take every disc on it and score one point per disc. Alternate until the board is empty. Highest score wins. Ties are possible.</p>
+    <div class="heading">
+      <h1>Take the line.</h1>
+      <p>Claim a row or column. Leave your opponent as little as you can.</p>
+    </div>
+    <div class="layout">
+      <section class="arena" aria-label="Game board">
+        <div class="above"><strong id="turn" role="status"></strong><span id="left"></span></div>
+        <div id="board"></div>
+        <div class="below" id="notice" aria-live="polite">Use the row or column labels to make a move.</div>
+      </section>
+      <aside>
+        <div class="switch" role="group" aria-label="Opponent">
+          <button id="ai" aria-pressed="true">Vs computer</button>
+          <button id="two" aria-pressed="false">Two players</button>
+        </div>
+        <section class="scoreboard" aria-label="Scores">
+          <div><span id="label0">You</span><strong id="score0">0</strong></div>
+          <div><span id="label1">Computer</span><strong id="score1">0</strong></div>
+        </section>
+        <div class="tools">
+          <button id="hint">Hint</button>
+          <button id="undo">Undo</button>
+          <button id="reset">Reset</button>
+        </div>
+        <section class="history">
+          <div class="upper"><h2>Move history</h2><span id="round"></span></div>
+          <ol id="log"></ol>
+          <p id="empty-log">No moves yet. You go first.</p>
+        </section>
+        <button id="new" class="primary">New board</button>
+        <details>
+          <summary>Set a custom board</summary>
+          <form id="custom">
+            <label for="position">1 = disc, 0 = gap, / = next row</label>
+            <input id="position" value="11111/11011/10111/01101/11110" maxlength="29" spellcheck="false">
+            <button type="submit">Load board</button>
+            <span role="alert" id="error"></span>
+          </form>
+        </details>
+      </aside>
+    </div>
+    <footer>Exact search · Boards up to 5 × 5 · All play stays in your browser.</footer>
+  </main>
+</body>
+</html>

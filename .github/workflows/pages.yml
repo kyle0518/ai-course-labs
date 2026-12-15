@@ -1,4 +1,4 @@
-name: Check and publish Pages
+name: Check and publish AI Course Labs
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -23,20 +23,19 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Verify the CLI and browser engine
+      - name: Verify all CLI and algorithm engines
         run: make check
-      - name: Check the static bundle
+      - name: Install browser-test dependencies
         run: |
-          test -s site/index.html
-          test -s site/style.css
-          node --check site/engine.js
-          node --check site/app.js
-          test -z "$(find site -type l -print -quit)"
-      - name: Upload only the static demo for a manual deployment
+          npm install --prefix "$RUNNER_TEMP/ai-labs-browser" --no-audit --no-fund --no-package-lock --ignore-scripts playwright@1.62.1
+          node "$RUNNER_TEMP/ai-labs-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Verify navigation and interactions at desktop and mobile sizes
+        run: NODE_PATH="$RUNNER_TEMP/ai-labs-browser/node_modules" make browser
+      - name: Upload only the checked static site
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: _site
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'

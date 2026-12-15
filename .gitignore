@@ -1,5 +1,6 @@
-build/
-__pycache__/
+_site/
+**/build/
+**/__pycache__/
 *.py[cod]
 node_modules/
 .playwright/
@@ -8,5 +9,3 @@ node_modules/
 .env.*
 .vscode/
 .idea/
-core
-core.*
